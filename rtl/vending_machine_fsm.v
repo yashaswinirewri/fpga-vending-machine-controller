@@ -23,6 +23,8 @@ module vending_machine_fsm #(
 );
 
     // FSM states
+    // FPGA power-up initialisation
+
     localparam IDLE     = 2'b00;
     localparam ACCEPT   = 2'b01;
     localparam DISPENSE = 2'b10;
@@ -35,6 +37,17 @@ module vending_machine_fsm #(
 
     assign selected_price =
         select_item ? PRICE_B : PRICE_A;
+        
+        initial begin
+    state = IDLE;
+    balance = 0;
+    display_amount = 0;
+    dispense_A = 0;
+    dispense_B = 0;
+    change_returned = 0;
+    insufficient = 0;
+    pending_change = 0;
+end
 
     always @(posedge clk) begin
 
@@ -121,10 +134,3 @@ module vending_machine_fsm #(
                 default: begin
                     state <= IDLE;
                 end
-
-            endcase
-
-        end
-    end
-
-endmodule
