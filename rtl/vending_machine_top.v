@@ -1,4 +1,3 @@
-
 module vending_machine_top #(
     parameter integer CLK_FREQ = 100_000_000,
     parameter integer DEBOUNCE_MS = 20
